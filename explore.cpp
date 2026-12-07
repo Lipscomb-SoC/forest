@@ -4,6 +4,7 @@
 #include <cassert>
 #include <unistd.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <signal.h>
 #include <errno.h>
 #include <sys/wait.h>
@@ -59,8 +60,12 @@ string exchange(int in,int out,string msg,int prompts)
             if (seen >= prompts && response.ends_with(prompt))
                 return response.substr(0,response.length()-prompt.length());
         }
-        else
-            usleep(1000); // 0.001 seconds
+        else {
+            // wait until the game writes more; give up if it is silent for 5 seconds
+            struct pollfd pfd{out,POLLIN,0};
+            if (poll(&pfd,1,5000) == 0)
+                return response;
+        }
     }
 }
 
@@ -69,7 +74,7 @@ struct outcome_t {
     string      state;      // game state (where & what)
 };
 
-outcome_t run(string setup,string command)
+outcome_t run(string setup,string command,bool want_state=true)
 {
     assert(setup=="" || setup.back()=='\n');
     assert(command.back()=='\n');
@@ -101,7 +106,8 @@ outcome_t run(string setup,string command)
         r.response = exchange(inpipe[1],outpipe[0],command,1);
 
         // write look/inv commands to game (to get current location)
-        r.state = exchange(inpipe[1],outpipe[0],"look\ninv\n",2);
+        if (want_state)
+            r.state = exchange(inpipe[1],outpipe[0],"look\ninv\n",2);
 
         // we're done
         close(inpipe[1]);
@@ -295,14 +301,16 @@ int main(int argc,char *argv[])
 
     if (test_paths) {
         string cmds,pattern;
+        std::map<string,regex> compiled;  // test files reuse a few patterns many times
         while (getline(std::cin,cmds) && getline(std::cin,pattern)) {
             auto i=cmds.rfind('|',cmds.length()-2);
             auto setup = cmds.substr(0,i+1);
             auto cmd = cmds.substr(i+1);
             if (verbose)
                 std::cout << setup << " " << cmd << "\n" << pattern << "\n";
-            auto r = run(newlines(setup),newlines(cmd));
-            if (!std::regex_search(r.response,regex{pattern})) {
+            auto r = run(newlines(setup),newlines(cmd),false);
+            auto re = compiled.try_emplace(pattern,pattern).first;
+            if (!std::regex_search(r.response,re->second)) {
                 std::cout << setup << " " << cmd << " produced " << r.response << pattern << " was expected\n\n";
                 exit(1);
             }
