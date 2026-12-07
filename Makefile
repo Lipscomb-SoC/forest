@@ -1,20 +1,23 @@
-CFLAGS=-Wall -g
-CPPFLAGS=-Wall -g -std=gnu++20
+CFLAGS   = -Wall -g
+CXXFLAGS = -Wall -g -std=c++20
+
+SRCS = main.c input.c rooms.c items.c inter.c
+HDRS = input.h rooms.h rooms-desc.h items.h items-desc.h inter.h inter-even.h
+
+.PHONY: all test clean
 
 all: forest explore
 
-main.c: input.h
+# forest is rebuilt whenever any source or header changes
+forest: $(SRCS) $(HDRS)
+	$(CC) $(CFLAGS) -o $@ $(SRCS)
 
-input.c: rooms.h items.h inter.h
+explore: explore.cpp
+	$(CXX) $(CXXFLAGS) -o $@ $<
 
-rooms.c: rooms.h rooms-desc.h items.h
-
-items.c: items.h items-desc.h rooms.h
-
-inter.c: inter.h inter-even.h items.h rooms.h
-
-forest: main.c input.c rooms.c items.c inter.c
-	$(CC) $(CFLAGS) -o $@ $^
+# explore runs ./forest; add more "./explore -t < file" lines as tests are written
+test: forest explore
+	./explore -t < allpaths.txt
 
 clean:
 	rm -f forest explore

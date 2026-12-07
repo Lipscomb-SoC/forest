@@ -30,7 +30,10 @@ void die(const char *msg)
     exit(1);
 }
 
-string exchange(int in,int out,string msg,int extra=0)
+// the game prints one prompt per input line (plus one at startup), so wait
+// until the expected number of prompts arrive; returning at the first prompt
+// lets output from later commands leak into the next response
+string exchange(int in,int out,string msg,int prompts)
 {
     assert(msg=="" || msg.back()=='\n');
 
@@ -38,26 +41,26 @@ string exchange(int in,int out,string msg,int extra=0)
     if (write(in,msg.c_str(),msg.length()) != (int)msg.length())
         return "";
 
-    // poll for data until the prompt shows up, or EOF
+    // poll for data until all prompts show up, or EOF
     const string prompt = "\ncommand> ";
     string response;
-    int loops = 0;
+    int seen = 0;
+    size_t scanned = 0;
     while (1) {
         char buf[4096];
         ssize_t len = read(out,buf,sizeof(buf)-1);
-        if (len >= 0) {
+        if (len == 0)
+            return response; // game ended
+        if (len > 0) {
             buf[len] = 0;
             response += buf;
-        }
-        else if (len < 0)
-            loops++;
-        if (loops >= extra) {
-            if (len == 0)
-                return response;
-            if (response.ends_with(prompt))
+            for (size_t p; (p = response.find(prompt,scanned)) != string::npos; scanned = p+prompt.length())
+                seen++;
+            if (seen >= prompts && response.ends_with(prompt))
                 return response.substr(0,response.length()-prompt.length());
         }
-        usleep(1000); // 0.001 seconds
+        else
+            usleep(1000); // 0.001 seconds
     }
 }
 
@@ -91,13 +94,14 @@ outcome_t run(string setup,string command)
         // parent:
 
         // write setup commands to game input and ignore results
-        exchange(inpipe[1],outpipe[0],setup,2);
+        // (one prompt at startup plus one per setup command)
+        exchange(inpipe[1],outpipe[0],setup,1+count(setup,'\n'));
 
         // write new command to game
-        r.response = exchange(inpipe[1],outpipe[0],command);
+        r.response = exchange(inpipe[1],outpipe[0],command,1);
 
         // write look/inv commands to game (to get current location)
-        r.state = exchange(inpipe[1],outpipe[0],"look\ninv\n");
+        r.state = exchange(inpipe[1],outpipe[0],"look\ninv\n",2);
 
         // we're done
         close(inpipe[1]);
