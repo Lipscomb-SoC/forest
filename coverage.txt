@@ -1,0 +1,56 @@
+quit|
+^\n-+\nGAME OVER: The mystery of the forest remains unsolved!\n
+help|
+^\n-+\nHOW TO PLAY\n
+look|
+^\nVillage Entrance\n
+ |
+^$
+go|
+^\nWalk where\?\n$
+go up|
+^\nWalk where\?\n$
+go north|
+^\nYou walk north\.\n
+NORTH|
+^\nYou walk north\.\n
+sing a song|
+^\nUnknown command 'sing a song'\.\n$
+inv|
+^\nInventory:\n\tnothing\.\n$
+n|n|take ladder|inv|
+^\nInventory:\n\tcollapsible ladder\n$
+use|
+^\nUse what\?\n$
+take|
+^\nTake what\?\n$
+drop|
+^\nDrop what\?\n$
+look at|
+^\nLook at what\?\n$
+n|n|take the collapsible ladder|
+^\nYou took the collapsible ladder\.\n$
+n|n|take red ladder|
+^\nThere is no red ladder here\.\n$
+n|n|take ladder|drop ladder|
+^\nYou dropped the collapsible ladder\.\n$
+n|n|take ladder|drop the collapsible ladder|
+^\nYou dropped the collapsible ladder\.\n$
+drop red ladder|
+^\nYou do not have a red ladder\.\n$
+n|n|look ladder|
+^\nThe ladder can be folded to make it easier to carry\.\n$
+n|n|look at ladder|
+^\nThe ladder can be folded
+n|n|look at the ladder|
+^\nThe ladder can be folded
+look red ladder|
+^\nThere is no red ladder here\.\n$
+e|e|find|w|w|n|n|n|w|n|take coin|use coin|
+^\nWhich coin\?\n$
+e|e|find|w|w|n|n|n|w|n|take coin|look coin|
+^\nWhich coin\?\n$
+e|e|find|w|w|n|n|n|w|n|take coin|drop coin|
+^\nWhich coin do you want to drop\?\n$
+e|e|find|w|w|n|n|n|w|n|take coin|drop red coin|drop blue coin|take coin|
+^\nWhich coin do you want to take\?\n$

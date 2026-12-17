@@ -1,0 +1,190 @@
+look|
+^\nVillage Entrance\n\nYou stand at the entrance to a quiet village\. To the north, you see a row of\nhouses\. To the east is a large field next to a forest\.\n[\s\S]*Exits:  north  east  \n$
+n|look|
+^\nEdge of the Village\n\nYou are near a row of small houses on the edge of a quiet village\. More houses\nare to the north, while the village entrance is to the south\.\n[\s\S]*Exits:  north  south  \n$
+e|look|
+^\nThe Field Near the Village\n\nYou are in a field\. There is an entrance to a village to the west\. To the east\nis a path through a tall grass field that leads to a forest\.\n[\s\S]*Exits:  east  west  \n$
+n|n|look|
+^\nQuiet Neighborhood\n\nYou are in a quiet, residential neighborhood\. You see people lurking behind\npulled curtains out of the corner of your eye - you're being watched\. There\nis a row of trash bins near the street\. The village stretches both north and\nsouth\.\n[\s\S]*Exits:  north  south  \n$
+n|n|look collapsible ladder|
+^\nThe ladder can be folded to make it easier to carry\.\n$
+n|n|take collapsible ladder|drop collapsible ladder|look|
+\nThere is a collapsible ladder here\.\n
+n|n|take collapsible ladder|drop collapsible ladder|take collapsible ladder|inv|
+\n\tcollapsible ladder\n
+e|e|look|
+^\nTall Grass Field\n\nYou walking on a path surrounded by dense, tall grass\. There might be snakes\nlurking in the grass\. A village can be seen in the distance to the west\. A\nforest can be seen in the distance to the east\.\n[\s\S]*Exits:  east  west  \n$
+n|n|find|look gross hamburger|
+^\nOld and dirty, it's probably best to not eat that\.\n$
+n|n|find|drop gross hamburger|look|
+\nThere's a gross hamburger lying on the ground\.\n
+n|n|find|drop gross hamburger|take gross hamburger|inv|
+\n\tgross hamburger\n
+n|n|n|look|
+^\nShopping District\n\nYou are outside of a row of shops\. You can hear the banging of a hammer on an\nanvil from an blacksmith's shop to the east\. Next to the shop is a pile of old\nmetal junk\. To the west is an inn called The Sleepy Woodsman\.\n[\s\S]*Exits:  east  south  west  \n$
+e|e|find|look red coin|
+^\nThe coin is carved out of stone and painted red\. There is a square-shaped hole\nin the center of it\.\n$
+e|e|find|drop red coin|look|
+\nThere is a red coin here\.\n
+e|e|find|drop red coin|take red coin|inv|
+\n\tred coin\n
+e|e|e|look|
+^\nField Near the Cave and Forest\n\nYou are standing in a field\. A path to the south leads into a dark cave\. A path\nto the east leads to the outskirts of a forest\.\n[\s\S]*Exits:  east  south  west  \n$
+e|e|e|look wooden sign|
+^\nThe sign says 'DO NOT ENTER\. THIS CAVE IS EMPTY\.'\n$
+e|e|e|take wooden sign|
+^\nYou cannot take the sign!\n$
+n|n|n|find|look old hammer|
+^\nIt is an old blacksmith's hammer that has seen better days\.\n$
+n|n|n|find|drop old hammer|look|
+\nThere is an old hammer here\.\n
+n|n|n|find|drop old hammer|take old hammer|inv|
+\n\told hammer\n
+n|n|n|e|look|
+^\nThe Blacksmith's Shop\n\nYou enter the blacksmith's shop\. There are intricate works of shaped metal all\naround the room - high quality weapons, armor, and tools\. It looks expensive!\n[\s\S]*Exits:  west  \n$
+n|n|n|e|look old blacksmith|
+^\nThe blacksmith watches you as you browse around his shop, but he keeps working\.\n$
+n|n|n|e|take old blacksmith|
+^\nYou cannot take the blacksmith!\n$
+n|n|n|w|look|
+^\nThe Sleepy Woodsman\n\nThe cozy inn has a welcome desk near the door\. A staircase leads north to the\nrooms upstairs\. The exit is to the east\.\n[\s\S]*Exits:  north  east  \n$
+e|e|e|e|look|
+^\nForest Outskirts\n\nYou are at the edge of the forest\. There is a grassy field to the west\. The\nforest gets thicker to the north and to the east, but there is a path in both\ndirections\.\n[\s\S]*Exits:  north  east  west  \n$
+e|e|e|s|look|
+^\nCave Entrance\n\nYou are standing inside a dark cave\. Bright light can be seen through the\nentrance to the north\. The cave stretches into darkness south\.\n[\s\S]*Exits:  north  south  \n$
+n|n|n|w|n|look|
+^\nUpstairs at the Inn\n\nYou are in a hallway on the second floor of the inn\. There are four rooms here\.\nAll the doors are currently closed\. There are tables standing next to the doors\nwith assorted object and letters\. A staircase leads downstairs to the south\.\n[\s\S]*Exits:  south  \n$
+n|n|n|w|n|look blue coin|
+^\nThe coin is carved out of stone and painted blue\. There is a triangle-shaped\nhole in the center of it\.\n$
+n|n|n|w|n|take blue coin|drop blue coin|look|
+\nThere is a blue coin here\.\n
+n|n|n|w|n|take blue coin|drop blue coin|take blue coin|inv|
+\n\tblue coin\n
+e|e|e|e|n|look|
+^\nForest\n\nYou are on a forest path\. The path stretches both north and south, and there\nare fewer trees to the south\. There is a dense thicket to the east that may be\ntraversable\.\n[\s\S]*Exits:  north  east  south  \n$
+e|e|e|e|e|look|
+^\nForest Path\n\nYou are walking through the forest\. Dense underbrush is all around, but you are\non a clear footpath that runs east and west\.\n[\s\S]*Exits:  east  west  \n$
+e|e|e|s|s|look|
+^\nCave\n\nYou are deep in a cave\. It is dark here, but you can see light coming from the\nnorth\. The cave stretches into darkness south\.\n[\s\S]*Exits:  north  south  \n$
+e|e|e|e|n|n|look|
+^\nNear the Clearing\n\nYou are on a path at the edges of the forest\. There is a clearing to the north\nwhich appears to be full of stone columns\. To the south, the forest is slightly\nmore dense\.\n[\s\S]*Exits:  north  south  \n$
+e|e|e|e|n|e|look|
+^\nThe Familiar Copse\n\nYou are walking along a path in the forest\. The path runs north and south\. The\npath is split in the middle by a grassy patch with four trees growing closely\ntogether\.\n[\s\S]*Exits:  north  south  \n$
+e|e|e|e|e|e|look|
+^\nCurve in the Forest Path\n\nYou are walking along the forest path\. To the north, the forest appears to be\nmore dense\. To the west, the forest is less dense\.\n[\s\S]*Exits:  north  west  \n$
+e|e|e|s|s|s|look|
+^\nCave-In\n\nYou are deep in a cave\. A cave-in blocks a tunnel to the south\. You can hear\nrunning water coming somewhere from the west\.\n[\s\S]*Exits:  north  \n$
+e|e|e|e|n|n|n|look|
+^\nClearing in Forest\n\nYou are in a clearing in the forest\. There are many stone podiums and columns in\nthe area\. The stone structures are lined with carved symbols, but you do not\nknow what they mean\. There is a path south that leads back into the woods\.\n[\s\S]*Exits:  south  \n$
+e|e|e|e|n|n|n|look stone kiosk|
+^\nThe kiosk has a pyramid-shaped blue stone on top\. There is a small flat hole near\nthe stone\.\n$
+e|e|e|e|n|n|n|take stone kiosk|
+^\nYou cannot take the kiosk!\n$
+e|e|e|e|n|e|n|look|
+^\nDark Forest\n\nYou are in a dark portion of the forest where the trees are blocking out light\nfrom the sky\. There is dense underbrush that makes it very hard to see through\nthe trees, but there is a footpath that runs south and east\.\n[\s\S]*Exits:  south  \n$
+e|e|e|e|n|e|n|look stone statue|
+^\nThe statue of the warrior is an elongated sphere, giving the impression that the\nancient warrior is a giant egg\. He is holding a spear in his left hand and a\nsmall, round shield in his right hand\. There is an inscription that says:\nON Y TH  BR VE MA   ASS\.\n$
+e|e|e|e|n|e|n|take stone statue|
+^\nYou cannot take the statue!\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|look|
+^\nUnderground River\n\nYou are in a dark room in the cave\. You feel wind and water spraying your face\nas you stand beside an underground river\. You see pale, blue lights coming from\nthe south, accessible if you follow the river\. A small passage opens to the\neast\.\n[\s\S]*Exits:  east  south  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|look|
+^\nTreasure Chamber\n\nYou are in a room lined with strange, pale blue torches\. There are piles of\ntreasure, including hundreds of shiny gold coins, lining the room\. The only way\nto leave is by following the river north\.\n[\s\S]*Exits:  north  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|look gold statuette|
+^\nThe gleaming statuette looks like a regal owl\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|drop gold statuette|look|
+\nThere is a gold statuette here\.\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|drop gold statuette|take gold statuette|inv|
+\n\tgold statuette\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|look valuable scepter|
+^\nThe scepter is heavy and ornate, lined with gold and silver, and topped with a\nshiny gem on top that is as big as your fist\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|drop valuable scepter|look|
+\nThere is a valuable scepter here\.\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|drop valuable scepter|take valuable scepter|inv|
+\n\tvaluable scepter\n
+n|n|n|w|n|take coin|s|e|s|s|s|e|e|e|e|n|n|n|use blue coin kiosk|look stone kiosk|
+^\nThe kiosk has a sphere-shaped green stone on top\. There is a small flat hole\nnear the stone\.\n$
+n|n|n|w|n|take coin|s|e|s|s|s|e|e|e|e|n|n|n|use blue coin kiosk|take stone kiosk|
+^\nYou cannot take the kiosk!\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|look old blacksmith|
+^\nThe blacksmith mutters to himself happily as he looks at his treasure\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|take old blacksmith|
+^\nYou cannot take the blacksmith!\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|look sword|
+^\nThe sword is finely crafted and extra sharp\. You have never seen its equal\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|drop sword|look|
+\nThere is a sword here\.\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|drop sword|take sword|inv|
+\n\tsword\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|look|
+^\nDark Forest\n\nYou are on a path through the forest that runs west and north\. The trees all\naround you are thick and hard to see through, and the air feels very still\. You\ncan't see anything east or south, only darkness\.\n[\s\S]*Exits:  north  west  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|look|
+^\nThicket Dead End\n\nYou are walking in the forest\. The forest path from the south seems to end here,\nwith dense overgrowth in all other directions\.\n[\s\S]*Exits:  north  east  south  west  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|look|
+^\nLight Forest\n\nYou are walking in a light section of the forest\. The trees have thinned out\nhere\. To the south, you see a dense thicket of trees\. A path leads to the north,\nwhere you see a mountain rising above the trees\.\n[\s\S]*Exits:  north  south  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|look|
+^\nLight Forest Near the Tower\n\nYou are walking along a forest path, which runs south and west from here\. There\nis a mountain with small, carved alcoves that blocks the way to the north\. The\npath leads west to a large tower to the west which leads up to a bluff at the\ntop the mountain\.\n[\s\S]*Exits:  south  west  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|look green coin|
+^\nThe coin is carved out of stone and painted green\. There is a circle-shaped hole\nin the center of it\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|drop green coin|look|
+\nThere is a green coin here\.\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|drop green coin|take green coin|inv|
+\n\tgreen coin\n
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|w|look|
+^\nBase of the Tower\n\nYou are standing at the base of a large tower that leads to the top of the\nmountain bluff, which you can enter to the west\. There are small, carved alcoves\nin the mountains to the north\. A path leads into the forest to the east\.\n[\s\S]*Exits:  east  \n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|w|look locked gate|
+^\nThe gate is impassable, but there is a large keyhole in it\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|w|take locked gate|
+^\nYou cannot take the gate!\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|look stone kiosk|
+^\nThe kiosk has a cube-shaped red stone on top\. There is a small flat hole near\nthe stone\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|take stone kiosk|
+^\nYou cannot take the kiosk!\n$
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|look tunnel path|
+^\nYou can enter the path by climbing down a ladder\.\n$
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|take tunnel path|
+^\nYou cannot take the path!\n$
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|look|
+^\nNorth Clearing\n\nYou are in the middle of a clearing in the forest\. There are several stone\npodiums in area\. Each of the podiums have intricate carvings lining them\. This\nmust be a truly ancient area\. There is a tunnel that leads south, and a path\nthat leads back into the woods to the north\.\n[\s\S]*Exits:  north  south  \n$
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|find|look ancient key|
+^\nThe ancient skeleton key is carved with intricate patterns\.\n$
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|find|drop ancient key|look|
+\nThere is an ancient key here\.\n
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|find|drop ancient key|take ancient key|inv|
+\n\tancient key\n
+n|n|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|look|
+^\nDeep Forest\n\nYou are walking on a forest path\. The path runs south into a clearing\. There are\nthick, impassable thickets north and south, and a steep rocky wall to the east\.\n[\s\S]*Exits:  south  \n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|look extended ladder|
+^\nThe ladder is secure enough to climb\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|take extended ladder|
+^\nYou cannot take the ladder!\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|look|
+^\nBluff Overlooking the Forest\n\nYou are at the top of a bluff at the northmost point of the forest\. Looking\naround, you can see the entire forest, and to the west, you can see the small\ntown\. There is a rocky hill to the west, a twisting stone path to the north, and\nthe entrance to a tower to the east\.\n[\s\S]*Exits:  north  west  \n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|look locked gate|
+^\nThe gate is impassible, but there is a large keyhole in it\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|take locked gate|
+^\nYou cannot take the gate!\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|look|
+^\nTwisting Path\n\nYou are walking on a twisting, cobblestone path that runs north and south\. To\nthe north, you see a giant stone gate\. To the south is a tower and bluff that\noverlooks the forest\.\n[\s\S]*Exits:  north  south  \n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|look|
+^\nThe Stone Gate\n\nYou are at the northmost part of a twisting cobblestone path\. There is a giant\nstone gate that leads to the north\. The gate looks old, like it was built many\ncenturies ago\.\n[\s\S]*Exits:  south  \n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|look stone lever|
+^\nThe stone lever is large, heavy, and old\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|take stone lever|
+^\nYou cannot take the lever!\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|use lever|n|look|
+^\nHidden Temple\n\nYou enter an ancient temple\. Tall stone walls rise up around you on all sides,\nno ceiling\. There is a two-story tall gold bird-man statue beside the north wall\.\n[\s\S]*Exits:  south  \n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|use lever|n|look golden statue|
+^\nThe giant bird-man statue sits silently on the throne\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|use lever|n|take golden statue|
+^\nYou cannot take the statue!\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|use lever|use lever|use lever|
+You can now travel north!\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|inv|
+^\nInventory:\n\tnothing\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|s|s|s|e|e|e|e|n|e|n|use sword statue|look statue|
+^\nThere is no statue here\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|find|n|use ladder|e|use key gate|look gate|
+^\nThere is no gate here\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|find|n|use ladder|e|use key gate|look key|
+^\nThere is no key here\.\n$
