@@ -1,0 +1,8 @@
+n|n|take ladder|drop ladder|inv|
+^\nInventory:\n\tnothing\.\n$
+e|e|find|e|e|n|n|n|use red coin kiosk|use red coin kiosk|
+^\nThe red coin does not fit into the blue slot\.\n$
+n|n|n|find|s|s|s|e|e|e|s|s|s|use hammer|
+You throw it away\.\n$
+n|n|take ladder|n|find|s|s|s|e|e|find|e|s|s|s|use hammer|w|s|find|n|e|n|n|n|w|w|w|n|n|n|e|use statuette blacksmith|w|w|n|take coin|s|e|s|s|s|e|e|e|e|n|e|n|use sword statue|e|n|n|n|find|s|s|w|n|use blue coin kiosk|use green coin kiosk|use red coin kiosk|n|n|use ladder|e|n|n|use lever|n|use scepter statue|use sword statue|
+^\nYou raise the sword

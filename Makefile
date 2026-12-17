@@ -16,7 +16,11 @@ explore: explore.cpp
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
 # explore runs ./forest; add more "./explore -t < file" lines as tests are written
+#   coverage.txt  reaches the lines of code that allpaths.txt does not
+#   rules.txt     checks behavior that can break while every line still runs
 test: forest explore
+	./explore -t < coverage.txt
+	./explore -t < rules.txt
 	./explore -t < allpaths.txt
 
 clean:
