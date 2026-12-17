@@ -89,7 +89,6 @@ outcome_t run(string setup,string command,bool want_state=true)
     if (fcntl(outpipe[0], F_SETFL, O_NONBLOCK) < 0) die("set nonblocking failed");
 
     outcome_t r;
-    string items;
     pid_t pid = fork();
     if (pid < 0)
         die("fork failed");
@@ -206,9 +205,6 @@ vector<pattern_t> patterns{
     {"you sure this is a good idea?",false},
 };
 
-// TODO add initial item locations tracking
-// TODO add "look ITEM" description
-
 string pipes(string s)
 {
     std::ranges::replace(s,'\n','|');
@@ -231,7 +227,6 @@ int main(int argc,char *argv[])
     bool verbose            = false;
     bool help               = false;
     bool print_locations    = false;
-    //bool print_items        = false;
     bool print_paths        = false;
     bool print_unknowns     = false;
     bool print_stats        = false;
@@ -254,8 +249,6 @@ int main(int argc,char *argv[])
             help = true;
         else if (arg == "-l")
             print_locations = true;
-        // else if (arg == "-i")
-        //     print_items = true;
         else if (arg == "-p")
             print_paths = true;
         else if (arg == "-u")
@@ -286,7 +279,6 @@ int main(int argc,char *argv[])
                      "  -v     be verbose, trace execution\n"
                      "  -n #   maximum number of commands to use\n"
                      "  -l     print unique locations discovered\n"
-                     //"  -i     print items discovered\n"
                      "  -p     print successful paths discovered\n"
                      "  -u     print paths with unknown responses\n"
                      "  -s     print statistics\n"
@@ -327,8 +319,6 @@ int main(int argc,char *argv[])
             for (auto &c:cmds) {
                 auto newcmd = c.cmd+"\n";
                 auto r = run(setup,newcmd);
-                //if (verbose)
-                //    std::cout << semicolons(newcmd) << "----\n" << r.response << "====\n";
 
                 auto cmds = setup+newcmd;
                 pattern_t * p = nullptr;
@@ -358,25 +348,12 @@ int main(int argc,char *argv[])
 
     // create summaries
 
-    // set<string> items;
-    // for (auto const &x:visited)
-    //     for (auto const &y:x.first.items)
-    //         items.insert(y);
-    // regex: Inventory:\n \t item \n \t ...
-
     map<string,int> locations;
     for (auto const &s:visited)
         if (s.length() > 0)
             locations[s.substr(1,s.find('\n',2)-1)]++;  // fmt: \nPlace Name\n
 
     // reports 
-
-    // if (print_items) {
-    //     std::cout << "\nItems:\n";
-    //     for (auto const &x:items)
-    //         std::cout << x << "\n";
-    //     std::cout << "----\n";
-    // }
 
     if (print_paths) {
         for (auto const &x:results)
@@ -393,11 +370,8 @@ int main(int argc,char *argv[])
             std::cout << pipes(x.first) << "\n" << pipes(x.second) << "\n";
     }
 
-    // consider game states (locations + item sets)
-
     if (print_stats) {
         std::cout << "\n";
-        //std::cout << "items: "              << items.size() << std::endl;
         std::cout << "discovered paths: "   << results.size() << std::endl;
         std::cout << "locations: "          << locations.size() << std::endl;
         std::cout << "game states: "        << visited.size() << std::endl;
