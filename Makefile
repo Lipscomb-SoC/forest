@@ -17,9 +17,11 @@ explore: explore.cpp
 
 # explore runs ./forest; add more "./explore -t < file" lines as tests are written
 #   coverage.txt  reaches the lines of code that allpaths.txt does not
+#   states.txt    checks every room and item, and the state some events leave behind
 #   rules.txt     checks behavior that can break while every line still runs
 test: forest explore
 	./explore -t < coverage.txt
+	./explore -t < states.txt
 	./explore -t < rules.txt
 	./explore -t < allpaths.txt
 
